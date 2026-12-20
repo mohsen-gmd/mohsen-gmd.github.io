@@ -236,9 +236,10 @@ button.projects-link:has(+ :popover-open) .nav-label::after {
   text-transform: uppercase;
 }
 .contact-page address {
-  display: grid;
-  justify-items: center;
-  gap: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px clamp(32px, 5vw, 80px);
   margin-top: 40px;
   font-style: normal;
   font-size: clamp(15px, 1.35vw, 22px);
@@ -256,9 +257,6 @@ button.projects-link:has(+ :popover-open) .nav-label::after {
 .contact-page a:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
-}
-.profile section > a + a {
-  margin-top: 12px;
 }
 @media (max-width: 800px) {
   :root {
@@ -581,21 +579,21 @@ body:has(.profile) {
 }
 .facts {
   display: grid;
+  font-style: normal;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px 20px;
 }
 .facts li,
-.profile section > a {
+.facts a {
   display: flex;
   gap: 12px;
   align-items: center;
 }
-.profile section > a {
+.facts a {
   width: fit-content;
   min-height: 44px;
 }
-.facts img,
-.profile section > a img {
+.facts img {
   width: 1.6667em;
   flex: none;
 }
@@ -663,12 +661,18 @@ body:has(.profile) {
   display: block;
   height: 4px;
   margin-top: 0.5em;
-  background: linear-gradient(
-    to right,
-    #aaa var(--level),
-    #383838 var(--level)
-  );
+  background: #383838 linear-gradient(#aaa, #aaa) left / var(--level) 100%
+    no-repeat;
   border-radius: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skill-card li div::after {
+    transition: background-size 1.05s cubic-bezier(0.22, 0.7, 0.35, 1);
+  }
+  .skill-card li .awaiting-fill::after {
+    background-size: 0% 100%;
+    transition: none;
+  }
 }
 .timeline {
   text-align: center;
@@ -705,6 +709,11 @@ body:has(.profile) {
 @media (max-width: 1060px) {
   .facts {
     grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 680px) and (max-width: 1060px) {
+  address.facts {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 @media (max-width: 800px) {

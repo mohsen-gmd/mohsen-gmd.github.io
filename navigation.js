@@ -198,8 +198,8 @@ for (const item of document.querySelectorAll(
     const rect = item.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - 0.5;
     const y = (event.clientY - rect.top) / rect.height - 0.5;
-    label.style.setProperty("--pull-x", `${x * 7}px`);
-    label.style.setProperty("--pull-y", `${y * 4}px`);
+    label.style.setProperty("--pull-x", `${x * 14}px`);
+    label.style.setProperty("--pull-y", `${y * 8}px`);
   });
   item.addEventListener("pointerleave", () => {
     label.style.removeProperty("--pull-x");

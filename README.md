@@ -10,4 +10,4 @@ Edit `index.html` to rearrange the logo grid. The Projects popover uses the thum
 
 The public résumé appears on the homepage and in `about/index.html`. Update both copies together. The contact links also appear in `contact/index.html`.
 
-The [Codex](https://lobehub.com/icons/codex) and [Claude Code](https://lobehub.com/icons/claudecode) icons are from LobeHub under the [MIT license](assets/profile/LobeHub-LICENSE.txt).
+The [Codex](https://lobehub.com/icons/codex), [Claude Code](https://lobehub.com/icons/claudecode) and [GitHub](https://lobehub.com/icons/github) icons are from LobeHub under the [MIT license](assets/profile/LobeHub-LICENSE.txt).
