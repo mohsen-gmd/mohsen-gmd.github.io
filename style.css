@@ -1,0 +1,87 @@
+:root {
+  --ink: #151610;
+  --blue: #2446f7;
+  --line: #d1d2cb;
+  background: #f8f8f4;
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+* {box-sizing: border-box}
+body {
+  width: min(87%, 1500px);
+  margin: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+a, button, .wordmark {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  letter-spacing: -.025em;
+}
+a, button {gap: .45em; min-height: 44px; font-weight: 500}
+a:hover, button:hover {color: var(--blue)}
+:focus-visible {outline: 2px solid var(--blue); outline-offset: 4px}
+svg {fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round}
+header, footer, figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header {padding: clamp(20px, 3.6vh, 48px) 0; border-bottom: 1px solid var(--line)}
+.wordmark {font-size: 22px; letter-spacing: -.055em; font-weight: 700}
+.wordmark img {margin-right: 12px}
+.wordmark span, h1 span {color: var(--blue)}
+.profile {border: 1px solid; border-radius: 32px; padding: 0 19px}
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 48% 52%;
+  align-items: center;
+  padding: 4vh 0;
+}
+p, h1, figure {margin: 0}
+.intro {padding-bottom: 5%}
+.label {
+  text-transform: uppercase;
+  font: 500 12px/1.4 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  letter-spacing: .085em;
+}
+.intro .label {display: flex; align-items: center; gap: 12px; color: var(--blue)}
+.intro .label::before {content: ""; width: 32px; height: 2px; background: currentColor}
+h1 {
+  margin: .25em 0 .27em -.055em;
+  font-size: min(10.4vw, 178px);
+  line-height: .9;
+  font-weight: 600;
+  letter-spacing: -.055em;
+}
+.bio {font-size: clamp(22px, 2.3vw, 38px); line-height: 1.2; letter-spacing: -.045em}
+figure {width: min(100%, 67vh); justify-self: end}
+canvas {width: 100%; height: auto; display: block}
+figcaption {justify-content: center; gap: 24px; margin-top: 2vh}
+figcaption .label {color: #51524c}
+button {background: transparent; border: none; padding: 0; cursor: pointer}
+button svg {transition: transform .2s}
+button:hover svg {transform: translateX(3px)}
+footer {padding: 18px 0; border-top: 1px solid var(--line); color: #545650; font-size: 14px}
+@media (max-width: 720px) {
+  header {padding: 16px 0}
+  .wordmark {font-size: 18px}
+  .wordmark img {width: 35px; height: 35px; margin-right: 8px}
+  .profile {font-size: 14px; padding: 0 14px}
+  main {grid-template-columns: 100%; padding: 44px 0 24px; gap: 32px}
+  h1 {font-size: min(21.4vw, 118px)}
+  .intro {padding: 0}
+  figure {width: min(94%, 425px); justify-self: center}
+  figcaption {margin-top: 8px}
+  footer {padding: 10px 0}
+}
+@media (prefers-reduced-motion: reduce) {
+  button svg {transition: none}
+}
