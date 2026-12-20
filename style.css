@@ -6,6 +6,8 @@
 }
 :root {
   --container: 1280px;
+  --hero-unit: min(0.0474vw, 0.0843svh, 0.91px);
+  --hero-text: max(11px, calc(18 * var(--hero-unit)));
   --content-width: min(86%, var(--container));
   --nav-height: clamp(68px, 6.8vw, 100px);
   --nav-inset: max(7vw, (100% - var(--container)) / 2);
@@ -220,39 +222,45 @@ button.projects-link:has(+ :popover-open) .nav-label::after {
   font-size: clamp(22px, 1.85vw, 32px);
   line-height: 1.25;
 }
+address {
+  font-style: normal;
+}
 .contact-page {
-  --unit: min(0.1vw, 0.082svh, 0.91px);
-  min-height: calc(100svh - var(--nav-height));
-  display: grid;
-  place-items: center;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+  width: var(--content-width);
+  margin-inline: auto;
+  padding-block: clamp(52px, 6.5vw, 116px);
   text-align: center;
-  padding: 32px 4% max(56px, 9svh);
+  border-bottom: 1px solid #414141;
 }
 .contact-page h1 {
   font-size: clamp(22px, 1.85vw, 32px);
   text-transform: uppercase;
 }
+.contact-page p {
+  max-width: 58ch;
+  margin: 1.25em auto 0;
+  font-size: clamp(16px, 1.2vw, 21px);
+  line-height: 1.7;
+  text-wrap: balance;
+  color: #ddd;
+}
 .contact-page address {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 16px clamp(32px, 5vw, 80px);
-  margin-top: 40px;
-  font-style: normal;
-  font-size: clamp(15px, 1.35vw, 22px);
+  gap: 14px clamp(36px, 5vw, 80px);
+  margin-top: clamp(28px, 3.2vw, 56px);
+  font-size: clamp(18px, 2vw, 32px);
   font-weight: 600;
 }
 .contact-page a {
   display: flex;
-  gap: 0.6em;
+  gap: 0.52em;
   align-items: center;
   min-height: 44px;
 }
 .contact-page a img {
-  width: 1.66em;
+  width: 1.42em;
 }
 .contact-page a:hover {
   text-decoration: underline;
@@ -265,9 +273,6 @@ button.projects-link:has(+ :popover-open) .nav-label::after {
   }
   #project-list:popover-open {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .contact-page {
-    --unit: min(0.137vw, 0.082svh);
   }
 }
 @media (max-width: 540px) {
@@ -307,7 +312,7 @@ button.projects-link:has(+ :popover-open) .nav-label::after {
 }
 .cover,
 .profile > .cover-art {
-  --unit: min(0.0474vw, 0.0843svh, 0.91px);
+  --unit: var(--hero-unit);
 }
 .cover {
   height: max(540px, 100svh);
@@ -349,7 +354,7 @@ button.projects-link:has(+ :popover-open) .nav-label::after {
   top: 85.645%;
 }
 .credit {
-  font-size: max(11px, calc(18 * var(--unit)));
+  font-size: var(--hero-text);
   line-height: 2.2222;
   font-weight: 400;
   letter-spacing: 0.5em;
@@ -374,9 +379,13 @@ button.projects-link:has(+ :popover-open) .nav-label::after {
 .down img {
   width: max(26px, calc(42.83 * var(--unit)));
 }
+portfolio-footer {
+  display: block;
+  text-align: center;
+}
 .outro {
   --unit: min(0.059vw, 0.91px);
-  padding: calc(160 * var(--unit)) 0 calc(108 * var(--unit));
+  padding: calc(110 * var(--unit)) 0 calc(76 * var(--unit));
 }
 .end-art {
   width: calc(384 * var(--unit));
@@ -385,7 +394,8 @@ button.projects-link:has(+ :popover-open) .nav-label::after {
   position: relative;
 }
 .outro h2 {
-  font-size: max(16px, calc(32 * var(--unit)));
+  font-size: var(--hero-text);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   line-height: 1.25;
 }
@@ -436,7 +446,7 @@ button.projects-link:has(+ :popover-open) .nav-label::after {
   font-weight: 600;
   font-size: max(16px, calc(24 * var(--unit)));
   min-height: 44px;
-  margin: calc(60 * var(--unit)) 0 calc(36 * var(--unit));
+  margin: calc(40 * var(--unit)) 0 calc(24 * var(--unit));
 }
 .email img {
   width: 1.6em;
@@ -445,20 +455,21 @@ button.projects-link:has(+ :popover-open) .nav-label::after {
   text-decoration: underline;
 }
 .up {
-  margin-top: calc(70 * var(--unit));
+  margin-top: calc(48 * var(--unit));
 }
 .up img {
   rotate: 180deg;
   width: max(30px, calc(60 * var(--unit)));
 }
 @media (max-aspect-ratio: 4/5), (max-width: 800px) {
-  .cover,
-  .profile > .cover-art,
+  :root {
+    --hero-unit: min(0.113vw, 0.088svh, 0.91px);
+    --hero-text: clamp(10px, 1.5vw, 15px);
+  }
   .outro {
-    --unit: min(0.113vw, 0.088svh, 0.91px);
+    --unit: var(--hero-unit);
   }
   .credit {
-    font-size: clamp(10px, 1.5vw, 15px);
     letter-spacing: 0.32em;
     line-height: 2.15;
     width: 91%;
@@ -579,7 +590,6 @@ body:has(.profile) {
 }
 .facts {
   display: grid;
-  font-style: normal;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px 20px;
 }
