@@ -114,10 +114,12 @@ button.projects-link .nav-label::after {
   rotate: 45deg;
   margin: -0.25em 0.12em 0 0;
 }
+button.projects-link[aria-expanded="true"] .nav-label::after,
 button.projects-link:has(+ :popover-open) .nav-label::after {
   rotate: 225deg;
   margin-top: 0.25em;
 }
+#mobile-menu,
 #project-list {
   position: absolute;
   inset: calc(var(--nav-height) - 6px) var(--nav-inset) auto auto;
@@ -266,8 +268,94 @@ address {
     --nav-height: 68px;
     --nav-inset: 4vw;
   }
-  #project-list:popover-open {
+  .menu-toggle {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    padding: 0;
+    margin-right: -9px;
+    border-radius: 8px;
+  }
+  .menu-toggle span,
+  .menu-toggle::before,
+  .menu-toggle::after {
+    grid-area: 1/1;
+    width: 25px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+  .menu-toggle::before,
+  .menu-toggle::after {
+    content: "";
+    transform: translateY(-7px);
+  }
+  .menu-toggle::after {
+    transform: translateY(7px);
+  }
+  .menu-toggle[aria-expanded="true"] span {
+    opacity: 0;
+  }
+  .menu-toggle[aria-expanded="true"]::before {
+    transform: rotate(45deg);
+  }
+  .menu-toggle[aria-expanded="true"]::after {
+    transform: rotate(-45deg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-toggle::before,
+    .menu-toggle::after {
+      transition: transform 0.2s ease;
+    }
+    .menu-toggle span {
+      transition: opacity 0.15s ease;
+    }
+  }
+  #mobile-menu {
+    width: min(400px, 100% - 2 * var(--nav-inset));
+    font-size: 16px;
+  }
+  #mobile-menu > :is(a, button) {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 50px;
+    padding: 0 12px;
+    border-radius: 8px;
+    text-shadow: none;
+  }
+  #mobile-menu > :is(a, button):is(:hover, [aria-current]) {
+    background: #303030;
+  }
+  #mobile-menu > :is(a, button):focus-visible {
+    outline-offset: -3px;
+  }
+  #mobile-menu .nav-label {
+    width: 100%;
+    justify-content: space-between;
+    transform: none;
+  }
+  #mobile-menu #project-list {
+    position: static;
+    width: 100%;
+    max-height: none;
+    padding: 6px 0 0;
+    margin-top: 2px;
+    border: 0;
+    border-top: 1px solid #414141;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+  #mobile-menu #project-list:not([hidden]) {
+    display: grid;
     grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
   }
 }
 @media (max-width: 540px) {

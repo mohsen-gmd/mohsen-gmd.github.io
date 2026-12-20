@@ -213,3 +213,73 @@ for (const item of document.querySelectorAll(
     label.style.removeProperty("--pull-y");
   });
 }
+
+// On small screens the same links and project list share a single popover.
+const nav = document.querySelector(".site-header nav");
+const projectList = nav?.querySelector("#project-list");
+if (projectList) {
+  const mobile = matchMedia("(max-width: 800px)");
+  const projectsButton = nav.querySelector("button.projects-link");
+  const menu = document.createElement("div");
+  menu.id = "mobile-menu";
+  menu.popover = "auto";
+
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "menu-toggle";
+  toggle.setAttribute("aria-label", "Menu");
+  toggle.setAttribute("aria-controls", menu.id);
+  toggle.popoverTargetElement = menu;
+  toggle.append(document.createElement("span"));
+
+  function expandProjects(open) {
+    projectsButton.setAttribute("aria-expanded", String(open));
+    projectList.hidden = !open;
+  }
+
+  function updateNavigation() {
+    if (mobile.matches) {
+      if (projectList.matches(":popover-open")) projectList.hidePopover();
+      projectsButton.popoverTargetElement = null;
+      projectsButton.setAttribute("aria-controls", projectList.id);
+      projectList.removeAttribute("popover");
+      expandProjects(false);
+      menu.append(...nav.querySelectorAll(":scope > :not(.home-link)"));
+      nav.append(toggle, menu);
+    } else if (menu.isConnected) {
+      if (menu.matches(":popover-open")) menu.hidePopover();
+      projectsButton.removeAttribute("aria-expanded");
+      projectsButton.removeAttribute("aria-controls");
+      projectList.popover = "auto";
+      projectList.hidden = false;
+      projectsButton.popoverTargetElement = projectList;
+      nav.append(...menu.children);
+      menu.remove();
+      toggle.remove();
+    }
+  }
+
+  projectsButton.addEventListener("click", () => {
+    if (mobile.matches) expandProjects(projectList.hidden);
+  });
+  menu.addEventListener("beforetoggle", (event) => {
+    const open = event.newState === "open";
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open) expandProjects(false);
+  });
+  menu.addEventListener("toggle", () => {
+    if (menu.matches(":popover-open")) menu.scrollTop = 0;
+  });
+  document.addEventListener("focusin", (event) => {
+    if (
+      menu.matches(":popover-open") &&
+      event.target !== toggle &&
+      !menu.contains(event.target)
+    ) {
+      menu.hidePopover();
+    }
+  });
+  toggle.setAttribute("aria-expanded", "false");
+  mobile.addEventListener("change", updateNavigation);
+  updateNavigation();
+}
