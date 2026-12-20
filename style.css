@@ -307,8 +307,11 @@ button.projects-link:has(+ :popover-open) .nav-label::after {
   text-align: center;
   position: relative;
 }
-.cover {
+.cover,
+.profile > .cover-art {
   --unit: min(0.0474vw, 0.0843svh, 0.91px);
+}
+.cover {
   height: max(540px, 100svh);
   padding-top: calc(17 * var(--unit));
   display: grid;
@@ -452,6 +455,7 @@ button.projects-link:has(+ :popover-open) .nav-label::after {
 }
 @media (max-aspect-ratio: 4/5), (max-width: 800px) {
   .cover,
+  .profile > .cover-art,
   .outro {
     --unit: min(0.113vw, 0.088svh, 0.91px);
   }
@@ -499,6 +503,7 @@ button.projects-link:has(+ :popover-open) .nav-label::after {
   }
   .site-header nav,
   .cover,
+  .profile > .cover-art,
   .contact-content,
   .study > h1,
   .project-hero,
@@ -539,6 +544,9 @@ body:has(.profile) {
   font-size: clamp(15px, 1.2vw, 21px);
   line-height: 1.667;
   font-weight: 500;
+}
+.profile > .cover-art {
+  margin: 0 auto;
 }
 .profile > section {
   min-width: 0;
