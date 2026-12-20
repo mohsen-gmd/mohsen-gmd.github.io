@@ -354,6 +354,8 @@ address {
   top: 85.645%;
 }
 .credit {
+  width: fit-content;
+  margin-inline: auto;
   font-size: var(--hero-text);
   line-height: 2.2222;
   font-weight: 400;
@@ -385,15 +387,18 @@ portfolio-footer {
 }
 .outro {
   --unit: min(0.059vw, 0.91px);
-  padding: calc(110 * var(--unit)) 0 calc(76 * var(--unit));
+  padding: calc(64 * var(--unit)) 0 calc(40 * var(--unit));
 }
 .end-art {
   width: calc(384 * var(--unit));
   aspect-ratio: 576 / 734;
-  margin: auto;
+  /* The portrait artwork includes transparent space above its circle. */
+  margin: calc(-34 * var(--unit)) auto 0;
   position: relative;
 }
 .outro h2 {
+  position: relative;
+  z-index: 1;
   font-size: var(--hero-text);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -446,7 +451,7 @@ portfolio-footer {
   font-weight: 600;
   font-size: max(16px, calc(24 * var(--unit)));
   min-height: 44px;
-  margin: calc(40 * var(--unit)) 0 calc(24 * var(--unit));
+  margin: calc(18 * var(--unit)) 0 calc(10 * var(--unit));
 }
 .email img {
   width: 1.6em;
@@ -455,7 +460,7 @@ portfolio-footer {
   text-decoration: underline;
 }
 .up {
-  margin-top: calc(48 * var(--unit));
+  margin-top: calc(20 * var(--unit));
 }
 .up img {
   rotate: 180deg;
