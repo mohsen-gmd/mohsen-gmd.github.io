@@ -163,7 +163,9 @@ button.projects-link:has(+ :popover-open) .nav-label::after {
   margin-bottom: 3px;
 }
 #project-list .thumbnail {
+  --thumb-padding: 9px;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   isolation: isolate;
   height: 52px;
   border-radius: 5px;
@@ -173,16 +175,14 @@ button.projects-link:has(+ :popover-open) .nav-label::after {
   width: 100%;
   height: 100%;
   min-height: 0;
-  padding: 9px;
+  padding: var(--thumb-padding);
   object-fit: contain;
-  background: #222;
   filter: grayscale(1) brightness(1.25);
 }
 #project-list a[href="/roomi-rentals/"] img,
 #project-list a[href="/noex-media/"] img,
 #project-list a[href="/noex-consulting/"] img {
   --color-filter: brightness(1.9);
-  background: #0c0c0c;
   filter: grayscale(1) brightness(3.2);
 }
 #project-list a[href="/mira/"] img {
@@ -198,13 +198,6 @@ button.projects-link:has(+ :popover-open) .nav-label::after {
 #project-list a:is(:hover, :focus-visible) img {
   filter: var(--color-filter, none);
 }
-/* The white-only marks take their color from the project underneath. */
-#project-list a:is(:hover, :focus-visible) .monochrome {
-  background: var(--accent);
-}
-#project-list a:is(:hover, :focus-visible) .monochrome img {
-  mix-blend-mode: multiply;
-}
 @media (prefers-reduced-motion: no-preference) {
   #project-list a,
   #project-list strong {
@@ -213,7 +206,9 @@ button.projects-link:has(+ :popover-open) .nav-label::after {
       background-color 0.18s;
   }
   #project-list img {
-    transition: filter 0.18s;
+    transition:
+      filter 0.18s,
+      opacity 0.18s;
   }
 }
 .study > h1 {
@@ -297,9 +292,7 @@ address {
   }
   #project-list .thumbnail {
     height: 44px;
-  }
-  #project-list img {
-    padding: 6px;
+    --thumb-padding: 6px;
   }
 }
 
@@ -356,7 +349,7 @@ address {
 .credit {
   width: fit-content;
   margin-inline: auto;
-  font-size: 12px;
+  font-size: 10px;
   line-height: 2.2222;
   font-weight: 400;
   letter-spacing: 0.5em;
@@ -762,9 +755,9 @@ body:has(.profile) {
 .logo {
   isolation: isolate;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   aspect-ratio: 1.5;
-  background: #1a1a1a;
   border: 1px solid #414141;
   overflow: hidden;
 }
@@ -773,7 +766,6 @@ body:has(.profile) {
   height: 48%;
   object-fit: contain;
   filter: grayscale(1) brightness(1.35) contrast(1.2);
-  mix-blend-mode: lighten;
 }
 .project-name {
   display: block;
@@ -788,20 +780,32 @@ body:has(.profile) {
 .project:is(:hover, :focus-visible) .logo {
   border-color: currentColor;
 }
-/* Tint light logo pixels without filling the dark area around them. */
-.logo.monochrome {
+/* Use the same transparent PNG for the white and accent versions. */
+.monochrome {
   position: relative;
 }
-.logo.monochrome::after {
+.monochrome::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: var(--thumb-padding, 0);
   background: var(--accent);
-  mix-blend-mode: darken;
+  mask: var(--mark) center / contain no-repeat;
+  pointer-events: none;
   opacity: 0;
 }
-.project:is(:hover, :focus-visible) .logo.monochrome::after {
+.logo.monochrome::after {
+  inset: 26% 24.5%;
+}
+a:is(:hover, :focus-visible) .monochrome::after {
   opacity: 1;
+}
+@supports (mask-image: url("")) {
+  a:is(:hover, :focus-visible) .monochrome img {
+    opacity: 0;
+  }
+}
+.project:is(:hover, :focus-visible) .monochrome::after {
+  transform: scale(1.05);
 }
 .project:is(:hover, :focus-visible) img {
   filter: none;
@@ -814,12 +818,15 @@ body:has(.profile) {
   .logo {
     transition: border-color 0.18s;
   }
-  .logo.monochrome::after {
-    transition: opacity 0.18s;
+  .monochrome::after {
+    transition:
+      opacity 0.18s,
+      transform 0.25s;
   }
   .logo img {
     transition:
       filter 0.18s,
+      opacity 0.18s,
       transform 0.25s;
   }
 }
@@ -1108,33 +1115,21 @@ dialog button {
     justify-self: center;
   }
 }
-.project:is([href="/gogreen/"], [href="/roomi-rentals/"]) .logo img {
+.project:is([href="/gogreen/"], [href="/roomi-rentals/"]):not(
+    :hover,
+    :focus-visible
+  )
+  .logo
+  img {
   filter: grayscale(1) brightness(3.3);
 }
 .project:is(
-    [href="/gogreen/"],
     [href="/roomi-rentals/"],
     [href="/noex-media/"],
     [href="/noex-consulting/"]
   ):is(:hover, :focus-visible)
   img {
   filter: brightness(1.8);
-}
-.project[href="/mira/"] .logo img {
-  filter: invert(1) grayscale(1) brightness(2.2);
-}
-.project[href="/mira/"]:is(:hover, :focus-visible) .logo img {
-  filter: none;
-  border-radius: 8px;
-  width: 49%;
-  height: auto;
-}
-.project[href="/gogreen/"] .logo img {
-  height: 39%;
-  transform: translateY(-12%);
-}
-.project[href="/gogreen/"]:is(:hover, :focus-visible) .logo img {
-  transform: translateY(-12%) scale(1.05);
 }
 .mobile-mark {
   display: none;

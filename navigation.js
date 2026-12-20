@@ -3,14 +3,14 @@ const projects = [
     name: "Avacoach",
     url: "/avacoach/",
     accent: "#5075ff",
-    logo: "/avacoach/logo.webp",
+    logo: "/avacoach/logo.png",
     brief: "English practice with an AI conversation partner",
   },
   {
     name: "DoExam",
     url: "/doexam/",
     accent: "#1cccba",
-    logo: "/doexam/logo.svg",
+    logo: "/doexam/logo.png",
     brief: "Online exams, from question writing to results",
   },
   {
@@ -18,14 +18,14 @@ const projects = [
     url: "/scinito/",
     accent: "#539cff",
     monochrome: true,
-    logo: "/scinito/logo.svg",
+    logo: "/scinito/logo.png",
     brief: "Academic search and shared research projects",
   },
   {
     name: "Mira",
     url: "/mira/",
     accent: "#ff821e",
-    logo: "/mira/logo.webp",
+    logo: "/mira/logo.png",
     brief: "AI trip planning and saved destinations",
   },
   {
@@ -47,7 +47,7 @@ const projects = [
     name: "DAM",
     url: "/dam/",
     accent: "#00c9c6",
-    logo: "/dam/logo.svg",
+    logo: "/dam/logo.png",
     brief: "Mobile access to home healthcare services",
   },
   {
@@ -55,7 +55,7 @@ const projects = [
     url: "/dey-bank/",
     accent: "#00cef0",
     monochrome: true,
-    logo: "/dey-bank/logo.svg",
+    logo: "/dey-bank/logo.png",
     brief: "Everyday banking on mobile",
   },
   {
@@ -63,7 +63,7 @@ const projects = [
     url: "/vocheh/",
     accent: "#32ecda",
     monochrome: true,
-    logo: "/vocheh/logo.webp",
+    logo: "/vocheh/logo.png",
     brief: "An online store for Iranian fashion",
   },
   {
@@ -77,14 +77,14 @@ const projects = [
     name: "Spinit",
     url: "/spinit/",
     accent: "#ff632a",
-    logo: "/spinit/logo.svg",
+    logo: "/spinit/logo.png",
     brief: "Music streaming with a virtual record player",
   },
   {
     name: "XO Media",
     url: "/xo-media/",
     accent: "#ff604a",
-    logo: "/xo-media/logo.webp",
+    logo: "/xo-media/logo.png",
     brief: "A digital marketing agency website",
   },
   {
@@ -92,7 +92,7 @@ const projects = [
     url: "/eloras/",
     accent: "#f74468",
     monochrome: true,
-    logo: "/eloras/logo.webp",
+    logo: "/eloras/logo.png",
     brief: "A creative showcase for a marketing agency",
   },
   {
@@ -100,33 +100,38 @@ const projects = [
     url: "/siahkolah/",
     accent: "#ffce00",
     monochrome: true,
-    logo: "/siahkolah/logo.webp",
+    logo: "/siahkolah/logo.png",
     brief: "Practical business courses for professionals",
   },
   {
     name: "Noex Media",
     url: "/noex-media/",
     accent: "#ff3842",
-    logo: "/noex-media/logo.webp",
+    logo: "/noex-media/logo.png",
     brief: "Digital marketing services for businesses",
   },
   {
     name: "Noex Consulting",
     url: "/noex-consulting/",
     accent: "#53a8ff",
-    logo: "/noex-consulting/logo.webp",
+    logo: "/noex-consulting/logo.png",
     brief: "A consulting firm’s services in Irvine",
   },
 ];
+
+// The PNG alpha channel limits the hover tint to the mark itself.
+function styleThumbnail(element, project) {
+  if (!project.monochrome) return;
+  element.classList.add("monochrome");
+  element.style.setProperty("--mark", `url("${project.logo}")`);
+}
 
 // Use the same palette for the static grid and the Projects popover.
 for (const card of document.querySelectorAll("#projects .project")) {
   const project = projects.find(({ url }) => url === card.pathname);
   if (!project) continue;
   card.style.setProperty("--accent", project.accent);
-  card
-    .querySelector(".logo")
-    .classList.toggle("monochrome", !!project.monochrome);
+  styleThumbnail(card.querySelector(".logo"), project);
 }
 
 // The ordinary link goes to the homepage grid without JavaScript or popover support.
@@ -142,14 +147,16 @@ if (projectsLink && "showPopover" in HTMLElement.prototype) {
   button.textContent = projectsLink.textContent;
   button.popoverTargetElement = panel;
 
-  for (const { name, url, logo, brief, accent, monochrome } of projects) {
+  for (const project of projects) {
+    const { name, url, logo, brief, accent } = project;
     const link = document.createElement("a");
     link.href = url;
     link.style.setProperty("--accent", accent);
     if (location.pathname === url) link.setAttribute("aria-current", "page");
 
     const thumbnail = document.createElement("span");
-    thumbnail.className = monochrome ? "thumbnail monochrome" : "thumbnail";
+    thumbnail.className = "thumbnail";
+    styleThumbnail(thumbnail, project);
     const image = document.createElement("img");
     image.src = logo;
     image.alt = `${name} logo`;
