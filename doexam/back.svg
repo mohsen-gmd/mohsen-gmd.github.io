@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1454.63" height="1631.86" viewBox="0 0 1454.63 1631.86" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Isolation Mode">
+<path id="Polygon 13" opacity="0.9" d="M954.832 407.695C1146.1 528.098 1241.73 588.3 1233.3 664.545C1224.87 740.789 1118.91 774.096 906.973 840.709L741.272 892.791C581.479 943.016 501.582 968.128 450.589 925.627C399.595 883.126 408.875 799.158 427.436 631.222L443.597 485.002C462.158 317.067 471.439 233.099 530.209 205.241C588.979 177.384 661.083 222.775 805.292 313.557L954.832 407.695Z" fill="url(#paint0_linear_0_349)" style="mix-blend-mode:multiply"/>
+<path id="Polygon 14" opacity="0.9" d="M499.802 1224.17C308.539 1103.77 212.907 1043.56 221.334 967.32C229.761 891.076 335.728 857.769 547.661 791.156L713.362 739.074C873.155 688.849 953.052 663.736 1004.05 706.238C1055.04 748.739 1045.76 832.706 1027.2 1000.64L1011.04 1146.86C992.476 1314.8 983.195 1398.77 924.425 1426.62C865.655 1454.48 793.551 1409.09 649.343 1318.31L499.802 1224.17Z" fill="url(#paint1_linear_0_349)" style="mix-blend-mode:multiply"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_349" x1="522.191" y1="233.997" x2="794.213" y2="1007.26" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3AE9D7"/>
+<stop offset="1" stop-color="#148E80"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_349" x1="904.366" y1="1429.53" x2="686.556" y2="685.659" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F7B664"/>
+<stop offset="1" stop-color="#F28E10"/>
+</linearGradient>
+</defs>
+</svg>
