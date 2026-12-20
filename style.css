@@ -356,7 +356,7 @@ address {
 .credit {
   width: fit-content;
   margin-inline: auto;
-  font-size: var(--hero-text);
+  font-size: 12px;
   line-height: 2.2222;
   font-weight: 400;
   letter-spacing: 0.5em;
@@ -482,7 +482,6 @@ portfolio-footer {
   }
   .credit span {
     margin-top: 0.6em;
-    font-size: 0.9em;
   }
   .cover-art {
     margin-bottom: max(50px, calc(68 * var(--unit)));
