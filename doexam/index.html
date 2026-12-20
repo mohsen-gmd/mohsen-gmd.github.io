@@ -19,15 +19,22 @@
       crossorigin
     />
     <link rel="stylesheet" href="/style.css" />
+    <script defer src="/navigation.js"></script>
     <script defer src="/reveal.js"></script>
   </head>
   <body id="top">
-    <nav class="bar" aria-label="Portfolio">
-      <a href="/#projects"><span aria-hidden="true">←</span> All projects</a>
-      <h1>DoExam</h1>
-      <a href="/scinito/">Next project <span aria-hidden="true">→</span></a>
-    </nav>
+    <header class="site-header">
+      <nav aria-label="Main">
+        <a class="home-link" href="/"
+          ><img src="/assets/gmd.svg" alt="" width="66" height="37" />Home</a
+        >
+        <a href="/contact/">Contact me</a>
+        <a href="/about/">About me</a>
+        <a class="projects-link" href="/#projects">Projects</a>
+      </nav>
+    </header>
     <main class="study" style="--accent: #1cccba">
+      <h1>DoExam</h1>
       <header class="project-hero doexam">
         <img
           src="hero.webp"

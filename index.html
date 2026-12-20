@@ -19,9 +19,20 @@
       crossorigin
     />
     <link rel="stylesheet" href="/style.css" />
+    <script defer src="/navigation.js"></script>
     <script defer src="/reveal.js"></script>
   </head>
   <body id="top">
+    <header class="site-header">
+      <nav aria-label="Main">
+        <a class="home-link" href="/" aria-current="page"
+          ><img src="/assets/gmd.svg" alt="" width="66" height="37" />Home</a
+        >
+        <a href="/contact/">Contact me</a>
+        <a href="/about/">About me</a>
+        <a class="projects-link" href="/#projects">Projects</a>
+      </nav>
+    </header>
     <main>
       <header class="cover">
         <div class="cover-art">
@@ -49,7 +60,6 @@
       </header>
 
       <div class="profile">
-        <a class="skip-profile" href="#projects">View projects</a>
         <section id="about">
           <h2>About me</h2>
           <p>
@@ -84,6 +94,9 @@
               src="/assets/end-iconsatsign.svg"
               alt=""
             />mohsengmd@gmail.com</a
+          >
+          <a href="https://t.me/mohsengmd" aria-label="Telegram, @mohsengmd"
+            ><img src="/assets/telegram.svg" alt="" />@mohsengmd</a
           >
         </section>
         <section class="skills" aria-label="Skills">

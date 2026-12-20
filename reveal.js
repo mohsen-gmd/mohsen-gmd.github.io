@@ -20,14 +20,8 @@ if (
     }
   });
 
-  // Only animate content entering the viewport. Deep links and the first
-  // screen stay immediately readable, even on a restored scroll position.
   const sections = document.querySelectorAll(
     ".profile > section:not(.skills, .timeline), .skill-card, .timeline h2, .timeline li, .project, .outro h2, .end-art, .outro .email, .outro .credit, .study section > :is(h2, p, .chips), .challenge, .persona, .art",
   );
-  for (const section of sections) {
-    if (section.getBoundingClientRect().top >= innerHeight) {
-      observer.observe(section);
-    }
-  }
+  for (const section of sections) observer.observe(section);
 }
