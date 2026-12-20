@@ -104,6 +104,7 @@ img {
   margin-inline: auto;
 }
 .down {
+  pointer-events: none;
   margin-top: calc(90 * var(--unit) - 27px);
 }
 .down img {
@@ -114,23 +115,24 @@ img {
   padding: calc(160 * var(--unit)) 0 calc(108 * var(--unit));
 }
 .end-art {
-  width: calc(576 * var(--unit));
+  width: calc(384 * var(--unit));
   aspect-ratio: 576 / 734;
   margin: auto;
   position: relative;
 }
-.end-art h2 {
-  font-size: calc(32 * var(--unit));
+.outro h2 {
+  font-size: max(16px, calc(32 * var(--unit)));
   text-transform: uppercase;
   line-height: 1.25;
 }
 .silk {
   position: absolute;
   z-index: -1;
-  width: 381.88%;
-  left: -140.94%;
-  bottom: -68.69%;
-  height: 156.21%;
+  width: max(100%, calc(2200 * var(--unit)));
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  height: 88%;
   background: url("/assets/end-back.png") -19% 0 / 104.65% auto no-repeat;
   mix-blend-mode: difference;
   filter: blur(calc(8 * var(--unit)));
@@ -182,6 +184,7 @@ img {
   margin-top: calc(70 * var(--unit));
 }
 .up img {
+  rotate: 180deg;
   width: max(30px, calc(60 * var(--unit)));
 }
 @media (max-aspect-ratio: 4/5), (max-width: 800px) {
@@ -214,8 +217,35 @@ img {
   .arrow img {
     transition: transform 0.2s;
   }
-  .down:hover img {
-    transform: translateY(5px);
+  .down img {
+    animation: nudge-down 1.8s ease-in-out infinite;
+  }
+  @keyframes nudge-down {
+    0% {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    35%,
+    60% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  .revealing {
+    animation: reveal 0.72s ease-out;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0.15;
+      filter: blur(10px);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+    }
   }
   .up:hover img {
     transform: translateY(-5px);
@@ -228,6 +258,207 @@ img {
   background: url("/assets/end-back.png") no-repeat;
   z-index: -1;
 }
+body:has(.profile) {
+  background: #191919;
+}
+.profile {
+  --space: clamp(56px, 6.25vw, 120px);
+  width: min(88%, 1488px);
+  margin-inline: auto;
+  padding-block: clamp(24px, 3vw, 56px) 40px;
+  display: grid;
+  gap: var(--space);
+  font-size: clamp(16px, 1.32vw, 24px);
+  line-height: 1.667;
+  font-weight: 500;
+}
+.profile > section {
+  min-width: 0;
+  scroll-margin-top: 40px;
+}
+.profile h2,
+.timeline h3,
+.skip-profile {
+  font-size: clamp(23px, 1.8vw, 32px);
+  line-height: 1.25;
+  font-weight: 700;
+}
+.profile h2 {
+  text-transform: uppercase;
+  margin-bottom: clamp(18px, 1.66vw, 32px);
+}
+.profile a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.skip-profile {
+  justify-self: center;
+  background: white;
+  color: #111;
+  padding: 0.55em 1.5em;
+  border-radius: 4px;
+}
+#about p {
+  font-weight: 400;
+}
+.profile p + p {
+  margin-top: 12px;
+}
+.profile :is(ul, ol) {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px 20px;
+}
+.facts li,
+.profile section > a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.profile section > a {
+  width: fit-content;
+  min-height: 44px;
+}
+.facts img,
+.profile section > a img {
+  width: 1.6667em;
+  flex: none;
+}
+.skills {
+  display: grid;
+  gap: clamp(22px, 2.5vw, 48px);
+}
+.skill-card {
+  display: grid;
+  grid-template-columns: minmax(0, 720px) clamp(355px, 25vw, 438px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 4%;
+  background: #111;
+  border-radius: 8px;
+  padding-inline: 3.76% 5.376%;
+}
+.skill-card ul {
+  display: grid;
+  gap: clamp(24px, 2.5vw, 48px);
+  padding-block: clamp(36px, 3.33vw, 64px);
+  font-size: clamp(16px, 1.12vw, 20px);
+  line-height: 1.4;
+}
+.skill-card:has(li span) ul {
+  padding-block: clamp(36px, 3vw, 58px);
+  gap: clamp(20px, 1.66vw, 32px);
+}
+.skill-card li {
+  display: grid;
+  grid-template-columns: 2.4em 1fr;
+  align-items: center;
+  gap: 1em;
+}
+.skill-card li img {
+  width: 2.8em;
+  max-width: none;
+  justify-self: center;
+  margin-block: -0.4em;
+}
+.skill-card p {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5em;
+}
+.skill-card small,
+.skill-card span {
+  font-weight: 400;
+}
+.skill-card small {
+  font-size: 0.8em;
+  white-space: nowrap;
+}
+.skill-card span {
+  display: block;
+  font-size: 0.9em;
+  line-height: 1.5556;
+}
+.skill-card li div::after {
+  content: "";
+  display: block;
+  height: 4px;
+  margin-top: 0.5em;
+  background: linear-gradient(
+    to right,
+    #aaa var(--level),
+    #383838 var(--level)
+  );
+  border-radius: 4px;
+}
+.timeline {
+  text-align: center;
+  font-size: clamp(16px, 1.1vw, 20px);
+  line-height: 1.4;
+}
+.timeline li {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 504px);
+  padding-top: min(29vw, 168px);
+  margin-inline: auto;
+}
+.timeline li + li {
+  margin-top: 32px;
+}
+.timeline img {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+}
+.timeline h3 {
+  margin-bottom: 12px;
+}
+.timeline p {
+  color: #ccc;
+}
+.timeline p + p {
+  margin-top: 8px;
+}
+.timeline p + h3 {
+  margin-top: 32px;
+}
+@media (max-width: 1060px) {
+  .facts {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 800px) {
+  .skill-card {
+    grid-template-columns: 100%;
+    gap: 0;
+    padding-inline: 6%;
+  }
+  .skill-card h3 {
+    width: min(100%, 400px);
+    justify-self: center;
+  }
+  .skill-card ul,
+  .skill-card:has(li span) ul {
+    width: min(100%, 440px);
+    justify-self: center;
+    padding-block: 16px 36px;
+  }
+  .skill-card li {
+    gap: 0.75em;
+    grid-template-columns: 2em 1fr;
+  }
+  .skill-card li img {
+    width: 2.25em;
+  }
+}
+
 #projects {
   width: min(88%, 1488px);
   margin-inline: auto;
@@ -254,17 +485,11 @@ img {
   mix-blend-mode: lighten;
 }
 .project-name {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  display: block;
+  text-align: center;
   padding-top: 16px;
   font-size: clamp(16px, 1.2vw, 22px);
   font-weight: 600;
-}
-.project-name span {
-  font:
-    1.3em/1 Arial,
-    sans-serif;
 }
 .project:is(:hover, :focus-visible) .logo {
   border-color: white;

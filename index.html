@@ -19,6 +19,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="/style.css" />
+    <script defer src="/reveal.js"></script>
   </head>
   <body id="top">
     <main>
@@ -42,145 +43,480 @@
             >V4.7 - 2026 - All Rights Reserved</span
           >
         </h1>
-        <a class="arrow down" href="#projects" aria-label="Explore projects"
+        <span class="arrow down" aria-hidden="true"
           ><img src="/assets/vector2.svg" alt=""
-        /></a>
+        /></span>
       </header>
+
+      <div class="profile">
+        <a class="skip-profile" href="#projects">View projects</a>
+        <section id="about">
+          <h2>About me</h2>
+          <p>
+            Hello, I’m Mohsen. I’m a product, UI/UX and brand designer based in
+            Tehran.<br />
+            I love finding creative ways to solve problems and make products
+            easier to use.
+          </p>
+        </section>
+        <section>
+          <h2>Education</h2>
+          <p>2013 – 2017 Bachelor’s degree from Khaje Nasir Toosi University</p>
+          <p>2009 – 2013 Diploma from Alborz High School</p>
+        </section>
+        <section>
+          <h2>In brief</h2>
+          <ul class="facts">
+            <li>
+              <img src="/assets/profile/name.png" alt="" />Mohsen Golmohammadi
+            </li>
+            <li><img src="/assets/profile/city.png" alt="" />Tehran, Iran</li>
+            <li>
+              <img src="/assets/profile/experience.png" alt="" />Over 10 years
+              of experience
+            </li>
+          </ul>
+        </section>
+        <section>
+          <h2>Contact</h2>
+          <a href="mailto:mohsengmd@gmail.com"
+            ><img
+              src="/assets/end-iconsatsign.svg"
+              alt=""
+            />mohsengmd@gmail.com</a
+          >
+        </section>
+        <section class="skills" aria-label="Skills">
+          <section class="skill-card">
+            <h3>
+              <img
+                alt="Design software"
+                src="/assets/profile/design.webp"
+                width="720"
+                height="534"
+                loading="lazy"
+              />
+            </h3>
+            <ul>
+              <li>
+                <img src="/assets/profile/figma.png" alt="" loading="lazy" />
+                <div style="--level: 91.4%">
+                  <p>Figma<small>7 Years</small></p>
+                </div>
+              </li>
+              <li>
+                <img src="/assets/profile/sketch.png" alt="" loading="lazy" />
+                <div style="--level: 79.7%">
+                  <p>Sketch<small>5 Years</small></p>
+                </div>
+              </li>
+              <li>
+                <img
+                  src="/assets/profile/illustrator.png"
+                  alt=""
+                  loading="lazy"
+                />
+                <div style="--level: 85.7%">
+                  <p>Adobe Illustrator<small>10 Years</small></p>
+                </div>
+              </li>
+              <li>
+                <img
+                  src="/assets/profile/photoshop.png"
+                  alt=""
+                  loading="lazy"
+                />
+                <div style="--level: 72.4%">
+                  <p>Adobe Photoshop<small>12 Years</small></p>
+                </div>
+              </li>
+              <li>
+                <img src="/assets/profile/canva.png" alt="" loading="lazy" />
+                <div style="--level: 67.8%">
+                  <p>Canva<small>3 Years</small></p>
+                </div>
+              </li>
+            </ul>
+          </section>
+          <section class="skill-card">
+            <h3>
+              <img
+                alt="User experience"
+                src="/assets/profile/ux.webp"
+                width="720"
+                height="696"
+                loading="lazy"
+              />
+            </h3>
+            <ul>
+              <li>
+                <img
+                  src="/assets/profile/prototyping.png"
+                  alt=""
+                  loading="lazy"
+                />
+                <div style="--level: 78.6%">
+                  <p>AI Prototyping</p>
+                  <span>Claude Code, v0, Lovable, Figma Make</span>
+                </div>
+              </li>
+              <li>
+                <img
+                  src="/assets/profile/wireframes.png"
+                  alt=""
+                  loading="lazy"
+                />
+                <div style="--level: 87.6%">
+                  <p>Wireframing</p>
+                  <span>Balsamiq, FigJam</span>
+                </div>
+              </li>
+              <li>
+                <img src="/assets/profile/research.png" alt="" loading="lazy" />
+                <div style="--level: 69.7%">
+                  <p>UX Research</p>
+                  <span>Hotjar, Google Analytics, Clarity</span>
+                </div>
+              </li>
+              <li>
+                <img src="/assets/profile/writing.png" alt="" loading="lazy" />
+                <div style="--level: 81.1%">
+                  <p>UX Writing</p>
+                  <span>Over 15 products</span>
+                </div>
+              </li>
+              <li>
+                <img
+                  src="/assets/profile/architecture.png"
+                  alt=""
+                  loading="lazy"
+                />
+                <div style="--level: 75.4%">
+                  <p>Information Architecture</p>
+                  <span>Over 5 enterprise products</span>
+                </div>
+              </li>
+              <li>
+                <img src="/assets/profile/visual.png" alt="" loading="lazy" />
+                <div style="--level: 95.4%">
+                  <p>Visual Communication</p>
+                  <span>High-fidelity optical alignment</span>
+                </div>
+              </li>
+            </ul>
+          </section>
+          <section class="skill-card">
+            <h3>
+              <img
+                alt="Coding knowledge"
+                src="/assets/profile/code.webp"
+                width="720"
+                height="624"
+                loading="lazy"
+              />
+            </h3>
+            <ul>
+              <li>
+                <img src="/assets/profile/cursor.png" alt="" loading="lazy" />
+                <div style="--level: 82.2%">
+                  <p>Vibe Coding with Cursor<small>3 Years</small></p>
+                </div>
+              </li>
+              <li>
+                <img src="/assets/profile/html.png" alt="" loading="lazy" />
+                <div style="--level: 87.6%">
+                  <p>HTML<small>9 Years</small></p>
+                </div>
+              </li>
+              <li>
+                <img src="/assets/profile/css.png" alt="" loading="lazy" />
+                <div style="--level: 84.3%">
+                  <p>CSS<small>9 Years</small></p>
+                </div>
+              </li>
+              <li>
+                <img src="/assets/profile/tailwind.png" alt="" loading="lazy" />
+                <div style="--level: 76.8%">
+                  <p>Tailwind Classes<small>5 Years</small></p>
+                </div>
+              </li>
+              <li>
+                <img
+                  src="/assets/profile/wordpress.png"
+                  alt=""
+                  loading="lazy"
+                />
+                <div style="--level: 79.7%">
+                  <p>WordPress<small>9 Years</small></p>
+                </div>
+              </li>
+              <li>
+                <img
+                  src="/assets/profile/bootstrap.png"
+                  alt=""
+                  loading="lazy"
+                />
+                <div style="--level: 70.5%">
+                  <p>Bootstrap Classes<small>8 Years</small></p>
+                </div>
+              </li>
+            </ul>
+          </section>
+          <section class="skill-card">
+            <h3>
+              <img
+                alt="Office software"
+                src="/assets/profile/office.webp"
+                width="720"
+                height="624"
+                loading="lazy"
+              />
+            </h3>
+            <ul>
+              <li>
+                <img src="/assets/profile/trello.png" alt="" loading="lazy" />
+                <div style="--level: 74.6%"><p>Trello</p></div>
+              </li>
+              <li>
+                <img src="/assets/profile/jira.png" alt="" loading="lazy" />
+                <div style="--level: 84.3%"><p>Jira</p></div>
+              </li>
+              <li>
+                <img src="/assets/profile/notion.png" alt="" loading="lazy" />
+                <div style="--level: 75.1%"><p>Notion</p></div>
+              </li>
+              <li>
+                <img
+                  src="/assets/profile/confluence.png"
+                  alt=""
+                  loading="lazy"
+                />
+                <div style="--level: 77.8%"><p>Confluence</p></div>
+              </li>
+              <li>
+                <img src="/assets/profile/word.png" alt="" loading="lazy" />
+                <div style="--level: 70.5%"><p>Word</p></div>
+              </li>
+              <li>
+                <img src="/assets/profile/excel.png" alt="" loading="lazy" />
+                <div style="--level: 62.4%"><p>Excel</p></div>
+              </li>
+            </ul>
+          </section>
+          <section class="skill-card">
+            <h3>
+              <img
+                alt="Other"
+                src="/assets/profile/other.webp"
+                width="720"
+                height="444"
+                loading="lazy"
+              />
+            </h3>
+            <ul>
+              <li>
+                <img src="/assets/profile/seo.png" alt="" loading="lazy" />
+                <div style="--level: 66.2%"><p>SEO</p></div>
+              </li>
+              <li>
+                <img
+                  src="/assets/profile/marketing.png"
+                  alt=""
+                  loading="lazy"
+                />
+                <div style="--level: 71.1%"><p>Digital Marketing</p></div>
+              </li>
+              <li>
+                <img
+                  src="/assets/profile/analytics.png"
+                  alt=""
+                  loading="lazy"
+                />
+                <div style="--level: 68.4%"><p>Analytics</p></div>
+              </li>
+              <li>
+                <img src="/assets/profile/english.png" alt="" loading="lazy" />
+                <div style="--level: 85.7%"><p>English Language</p></div>
+              </li>
+            </ul>
+          </section>
+        </section>
+        <section class="timeline">
+          <h2>Timeline</h2>
+          <ol>
+            <li>
+              <img
+                src="/assets/profile/2016.webp"
+                alt="2016"
+                width="504"
+                height="274"
+                loading="lazy"
+              />
+              <h3>Negarad</h3>
+              <p>Web Designer</p>
+              <p>Brand Designer</p>
+            </li>
+            <li>
+              <img
+                src="/assets/profile/2019.webp"
+                alt="2019"
+                width="504"
+                height="274"
+                loading="lazy"
+              />
+              <h3>NOEX Media</h3>
+              <p>UI/UX Designer</p>
+              <p>Head of Design</p>
+            </li>
+            <li>
+              <img
+                src="/assets/profile/2021.webp"
+                alt="2021"
+                width="504"
+                height="274"
+                loading="lazy"
+              />
+              <h3>Noron</h3>
+              <p>UI/UX Designer</p>
+              <p>Visual QA</p>
+            </li>
+            <li>
+              <img
+                src="/assets/profile/2022.webp"
+                alt="2022"
+                width="504"
+                height="274"
+                loading="lazy"
+              />
+              <h3>AvaCoach</h3>
+              <p>Product Designer</p>
+              <p>Senior UI/UX Designer</p>
+              <h3>Avid Arvand</h3>
+              <p>Senior Product Designer</p>
+              <p>Senior UI/UX Designer</p>
+              <p>UX Researcher</p>
+              <p>Visual QA</p>
+            </li>
+            <li>
+              <img
+                src="/assets/profile/2025.webp"
+                alt="2025"
+                width="504"
+                height="274"
+                loading="lazy"
+              />
+              <h3>Notion Wave</h3>
+              <p>Senior Product Designer</p>
+              <p>Senior UI/UX Designer</p>
+              <p>UX Researcher</p>
+              <p>Visual QA</p>
+            </li>
+          </ol>
+        </section>
+      </div>
       <nav id="projects" aria-label="Design projects">
         <a class="project" href="/avacoach/">
           <span class="logo"
             ><img src="/avacoach/logo.webp" alt="" loading="lazy"
           /></span>
-          <span class="project-name"
-            >Avacoach<span aria-hidden="true">↗</span></span
-          >
+          <span class="project-name">Avacoach</span>
         </a>
         <a class="project" href="/doexam/">
           <span class="logo"
             ><img src="/doexam/logo.svg" alt="" loading="lazy"
           /></span>
-          <span class="project-name"
-            >DoExam<span aria-hidden="true">↗</span></span
-          >
+          <span class="project-name">DoExam</span>
         </a>
         <a class="project" href="/scinito/">
           <span class="logo"
             ><img src="/scinito/logo.svg" alt="" loading="lazy"
           /></span>
-          <span class="project-name"
-            >SCiNiTO<span aria-hidden="true">↗</span></span
-          >
+          <span class="project-name">SCiNiTO</span>
         </a>
         <a class="project" href="/mira/">
           <span class="logo"
             ><img src="/mira/logo.webp" alt="" loading="lazy"
           /></span>
-          <span class="project-name"
-            >Mira<span aria-hidden="true">↗</span></span
-          >
+          <span class="project-name">Mira</span>
         </a>
         <a class="project" href="/gogreen/">
           <span class="logo"
             ><img src="/gogreen/logo.png" alt="" loading="lazy"
           /></span>
-          <span class="project-name"
-            >GoGreen<span aria-hidden="true">↗</span></span
-          >
+          <span class="project-name">GoGreen</span>
         </a>
         <a class="project" href="/noron/">
           <span class="logo"
             ><img src="/noron/logo.png" alt="" loading="lazy"
           /></span>
-          <span class="project-name"
-            >Noron<span aria-hidden="true">↗</span></span
-          >
+          <span class="project-name">Noron</span>
         </a>
         <a class="project" href="/dam/">
           <span class="logo"
             ><img src="/dam/logo.svg" alt="" loading="lazy"
           /></span>
-          <span class="project-name"
-            >DAM<span aria-hidden="true">↗</span></span
-          >
+          <span class="project-name">DAM</span>
         </a>
         <a class="project" href="/dey-bank/">
           <span class="logo"
             ><img src="/dey-bank/logo.svg" alt="" loading="lazy"
           /></span>
-          <span class="project-name"
-            >Dey Bank<span aria-hidden="true">↗</span></span
-          >
+          <span class="project-name">Dey Bank</span>
         </a>
         <a class="project" href="/vocheh/">
           <span class="logo"
             ><img src="/vocheh/logo.webp" alt="" loading="lazy"
           /></span>
-          <span class="project-name"
-            >Vocheh<span aria-hidden="true">↗</span></span
-          >
+          <span class="project-name">Vocheh</span>
         </a>
         <a class="project" href="/roomi-rentals/">
           <span class="logo"
             ><img src="/roomi-rentals/logo.png" alt="" loading="lazy"
           /></span>
-          <span class="project-name"
-            >Roomi Rentals<span aria-hidden="true">↗</span></span
-          >
+          <span class="project-name">Roomi Rentals</span>
         </a>
         <a class="project" href="/spinit/">
           <span class="logo"
             ><img src="/spinit/logo.svg" alt="" loading="lazy"
           /></span>
-          <span class="project-name"
-            >Spinit<span aria-hidden="true">↗</span></span
-          >
+          <span class="project-name">Spinit</span>
         </a>
         <a class="project" href="/xo-media/">
           <span class="logo"
             ><img src="/xo-media/logo.webp" alt="" loading="lazy"
           /></span>
-          <span class="project-name"
-            >XO Media<span aria-hidden="true">↗</span></span
-          >
+          <span class="project-name">XO Media</span>
         </a>
         <a class="project" href="/eloras/">
           <span class="logo"
             ><img src="/eloras/logo.webp" alt="" loading="lazy"
           /></span>
-          <span class="project-name"
-            >Eloras<span aria-hidden="true">↗</span></span
-          >
+          <span class="project-name">Eloras</span>
         </a>
         <a class="project" href="/siahkolah/">
           <span class="logo"
             ><img src="/siahkolah/logo.webp" alt="" loading="lazy"
           /></span>
-          <span class="project-name"
-            >Siahkolah<span aria-hidden="true">↗</span></span
-          >
+          <span class="project-name">Siahkolah</span>
         </a>
         <a class="project" href="/noex-media/">
           <span class="logo"
             ><img src="/noex-media/logo.webp" alt="" loading="lazy"
           /></span>
-          <span class="project-name"
-            >Noex Media<span aria-hidden="true">↗</span></span
-          >
+          <span class="project-name">Noex Media</span>
         </a>
         <a class="project" href="/noex-consulting/">
           <span class="logo"
             ><img src="/noex-consulting/logo.webp" alt="" loading="lazy"
           /></span>
-          <span class="project-name"
-            >Noex Consulting<span aria-hidden="true">↗</span></span
-          >
+          <span class="project-name">Noex Consulting</span>
         </a>
       </nav>
     </main>
     <footer class="outro">
+      <div class="silk"></div>
+      <h2>Your partner in design :)</h2>
       <div class="end-art">
-        <div class="silk"></div>
-        <h2>Your partner in design :)</h2>
         <img
           class="halo"
           src="/assets/end-ellipse891.svg"
