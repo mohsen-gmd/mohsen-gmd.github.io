@@ -152,7 +152,8 @@ if (projectsLink && "showPopover" in HTMLElement.prototype) {
     thumbnail.className = monochrome ? "thumbnail monochrome" : "thumbnail";
     const image = document.createElement("img");
     image.src = logo;
-    image.alt = "";
+    image.alt = `${name} logo`;
+    image.setAttribute("aria-hidden", "true");
     image.loading = "lazy";
 
     const text = document.createElement("span");
@@ -177,5 +178,31 @@ if (projectsLink && "showPopover" in HTMLElement.prototype) {
     ) {
       panel.hidePopover();
     }
+  });
+}
+
+// Move the label inside a stable hit area so the link never chases the cursor.
+const gentleMotion = matchMedia(
+  "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+);
+for (const item of document.querySelectorAll(
+  ".site-header nav > :is(a, button)",
+)) {
+  const label = document.createElement("span");
+  label.className = "nav-label";
+  label.append(...item.childNodes);
+  item.append(label);
+
+  item.addEventListener("pointermove", (event) => {
+    if (!gentleMotion.matches || event.pointerType !== "mouse") return;
+    const rect = item.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    label.style.setProperty("--pull-x", `${x * 7}px`);
+    label.style.setProperty("--pull-y", `${y * 4}px`);
+  });
+  item.addEventListener("pointerleave", () => {
+    label.style.removeProperty("--pull-x");
+    label.style.removeProperty("--pull-y");
   });
 }

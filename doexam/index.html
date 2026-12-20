@@ -3,11 +3,64 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>DoExam — Mohsen GMD</title>
+    <title>DoExam | Online Exam Platform Design | Mohsen GMD</title>
     <meta
       name="description"
-      content="DoExam is an online platform for running huge exams."
+      content="See how DoExam organizes online exams, groups, grading and reports across desktop and mobile, with a look at the underlying design system."
     />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="Mohsen Golmohammadi" />
+    <meta property="og:site_name" content="Mohsen GMD" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="DoExam | Online Exam Platform Design | Mohsen GMD"
+    />
+    <meta
+      property="og:description"
+      content="See how DoExam organizes online exams, groups, grading and reports across desktop and mobile, with a look at the underlying design system."
+    />
+    <meta property="og:url" content="https://mohsen-gmd.github.io/doexam/" />
+    <meta
+      property="og:image"
+      content="https://mohsen-gmd.github.io/doexam/hero.webp"
+    />
+    <meta
+      property="og:image:alt"
+      content="DoExam sign-in screen on a phone over teal and orange shapes"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "url": "https://mohsen-gmd.github.io/doexam/",
+        "name": "DoExam | Online Exam Platform Design | Mohsen GMD",
+        "description": "See how DoExam organizes online exams, groups, grading and reports across desktop and mobile, with a look at the underlying design system.",
+        "image": "https://mohsen-gmd.github.io/doexam/hero.webp",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://mohsen-gmd.github.io/#website",
+          "url": "https://mohsen-gmd.github.io/",
+          "name": "Mohsen GMD"
+        },
+        "mainEntity": {
+          "@type": "CreativeWork",
+          "name": "DoExam",
+          "image": "https://mohsen-gmd.github.io/doexam/hero.webp",
+          "creator": {
+            "@type": "Person",
+            "@id": "https://mohsen-gmd.github.io/about/#person",
+            "name": "Mohsen Golmohammadi",
+            "alternateName": "Mohsen GMD",
+            "jobTitle": "Product and UI/UX designer",
+            "url": "https://mohsen-gmd.github.io/about/"
+          },
+          "url": "https://mohsen-gmd.github.io/doexam/"
+        }
+      }
+    </script>
     <meta name="theme-color" content="#1a1a1a" />
     <link rel="canonical" href="https://mohsen-gmd.github.io/doexam/" />
     <link rel="icon" href="/assets/gmd.svg" />
@@ -26,8 +79,12 @@
     <header class="site-header">
       <nav aria-label="Main">
         <a class="home-link" href="/"
-          ><img src="/assets/gmd.svg" alt="" width="66" height="37" />Home</a
-        >
+          ><img
+            src="/assets/gmd.svg"
+            alt="Mohsen GMD home"
+            width="88"
+            height="49"
+        /></a>
         <a href="/contact/">Contact me</a>
         <a href="/about/">About me</a>
         <a class="projects-link" href="/#projects">Projects</a>
@@ -38,7 +95,7 @@
       <header class="project-hero doexam">
         <img
           src="hero.webp"
-          alt="DoExam — Exam Platform"
+          alt="DoExam sign-in screen on a phone over teal and orange shapes"
           width="1920"
           height="1418"
           fetchpriority="high"
@@ -111,40 +168,36 @@
           and the dashboard to handle Groups, Users etc within.
         </p>
         <div class="group concepts" style="--tracks: 516fr 457fr 515fr">
-          <a
-            class="art"
-            href="concept-1.webp"
-            aria-label="Enlarge Multi-Tenant Design"
-            ><img
+          <div class="art">
+            <img
               src="concept-1.webp"
-              alt="Multi-Tenant Design"
+              alt="DoExam — Multi-Tenant Design"
               width="516"
               height="577"
               loading="lazy"
-              decoding="async" /></a
-          ><a
-            class="art"
-            href="concept-2.webp"
-            aria-label="Enlarge Based on using cards"
-            ><img
+              decoding="async"
+            />
+          </div>
+          <div class="art">
+            <img
               src="concept-2.webp"
-              alt="Based on using cards"
+              alt="DoExam — Card-based layout concept"
               width="457"
               height="577"
               loading="lazy"
-              decoding="async" /></a
-          ><a
-            class="art"
-            href="concept-3.webp"
-            aria-label="Enlarge Layered Layouts"
-            ><img
+              decoding="async"
+            />
+          </div>
+          <div class="art">
+            <img
               src="concept-3.webp"
-              alt="Layered Layouts"
+              alt="DoExam — Layered Layouts"
               width="515"
               height="577"
               loading="lazy"
               decoding="async"
-          /></a>
+            />
+          </div>
         </div>
       </section>
       <section>
@@ -220,113 +273,136 @@
           Plus in case of having Dark mode we can have designs in dark mode by
           just a click!
         </p>
-        <a
-          class="art tokens"
-          href="tokens.webp"
-          aria-label="Enlarge Color tokens in Figma"
-          ><img
+        <div class="art tokens">
+          <img
             src="tokens.webp"
-            alt="Color tokens in Figma"
+            alt="DoExam — Color tokens in Figma"
             width="800"
             height="1463"
             loading="lazy"
             decoding="async"
-        /></a>
+          />
+        </div>
         <div class="group library" style="--tracks: 900fr 588fr">
-          <a class="art" href="palette.webp" aria-label="Enlarge Color palette"
-            ><img
+          <div class="art">
+            <img
               src="palette.webp"
-              alt="Color palette"
+              alt="DoExam — Color palette"
               width="900"
               height="496"
               loading="lazy"
-              decoding="async" /></a
-          ><a class="art" href="marks.webp" aria-label="Enlarge Logo variations"
-            ><img
+              decoding="async"
+            />
+          </div>
+          <div class="art">
+            <img
               src="marks.webp"
-              alt="Logo variations"
+              alt="DoExam — Logo variations"
               width="588"
               height="496"
               loading="lazy"
               decoding="async"
-          /></a>
+            />
+          </div>
         </div>
         <h3 class="sub">Styles</h3>
         <div class="group styles" style="--tracks: 345fr 399fr 401fr 343fr">
-          <a class="art" href="style-0.webp" aria-label="Enlarge Fonts"
-            ><img
+          <div class="art">
+            <img
               src="style-0.webp"
-              alt="Fonts"
+              alt="DoExam — Fonts"
               width="345"
               height="533"
               loading="lazy"
-              decoding="async" /></a
-          ><a class="art" href="style-1.webp" aria-label="Enlarge Text styles"
-            ><img
+              decoding="async"
+            />
+          </div>
+          <div class="art">
+            <img
               src="style-1.webp"
-              alt="Text styles"
+              alt="DoExam — Text styles"
               width="399"
               height="533"
               loading="lazy"
-              decoding="async" /></a
-          ><a class="art" href="style-2.webp" aria-label="Enlarge Corner radius"
-            ><img
+              decoding="async"
+            />
+          </div>
+          <div class="art">
+            <img
               src="style-2.webp"
-              alt="Corner radius"
+              alt="DoExam — Corner radius"
               width="401"
               height="533"
               loading="lazy"
-              decoding="async" /></a
-          ><a class="art" href="style-3.webp" aria-label="Enlarge Spacing"
-            ><img
+              decoding="async"
+            />
+          </div>
+          <div class="art">
+            <img
               src="style-3.webp"
-              alt="Spacing"
+              alt="DoExam — Spacing"
               width="343"
               height="533"
               loading="lazy"
               decoding="async"
-          /></a>
+            />
+          </div>
         </div>
       </section>
       <section class="center">
         <h2>high fidelity ui</h2>
         <div class="full-bleed">
-          <a class="art" href="work-0.webp" aria-label="Enlarge Login"
+          <a
+            class="art screenshot"
+            href="work-0.webp"
+            aria-label="Enlarge DoExam interface — Login"
             ><img
               src="work-0.webp"
-              alt="Login"
+              alt="DoExam interface — Login"
               width="1920"
               height="1020"
               loading="lazy"
               decoding="async" /></a
-          ><a class="art" href="work-1.webp" aria-label="Enlarge Home"
+          ><a
+            class="art screenshot"
+            href="work-1.webp"
+            aria-label="Enlarge DoExam interface — Home"
             ><img
               src="work-1.webp"
-              alt="Home"
+              alt="DoExam interface — Home"
               width="1920"
               height="1040"
               loading="lazy"
               decoding="async" /></a
-          ><a class="art" href="work-2.webp" aria-label="Enlarge Groups"
+          ><a
+            class="art screenshot"
+            href="work-2.webp"
+            aria-label="Enlarge DoExam interface — Groups"
             ><img
               src="work-2.webp"
-              alt="Groups"
+              alt="DoExam interface — Groups"
               width="1920"
               height="1040"
               loading="lazy"
               decoding="async" /></a
-          ><a class="art" href="work-3.webp" aria-label="Enlarge Exam Report"
+          ><a
+            class="art screenshot"
+            href="work-3.webp"
+            aria-label="Enlarge DoExam interface — Exam Report"
             ><img
               src="work-3.webp"
-              alt="Exam Report"
+              alt="DoExam interface — Exam Report"
               width="1920"
               height="1040"
               loading="lazy"
               decoding="async" /></a
-          ><a class="art" href="work-4.webp" aria-label="Enlarge Exam Mark"
+          ><a
+            class="art screenshot"
+            href="work-4.webp"
+            aria-label="Enlarge DoExam interface — Exam grading"
             ><img
               src="work-4.webp"
-              alt="Exam Mark"
+              alt="DoExam interface — Exam grading"
               width="1920"
               height="1032"
               loading="lazy"

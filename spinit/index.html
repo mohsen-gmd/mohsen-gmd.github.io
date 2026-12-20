@@ -3,11 +3,64 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Spinit — Mohsen GMD</title>
+    <title>Spinit | Music Player App Design | Mohsen GMD</title>
     <meta
       name="description"
-      content="SPINIT is a Music Stream app provided by a friend of mine that has the ability to scroll the musics by a disc simulated shape."
+      content="Explore Spinit’s record-inspired mobile player, including music search, artist pages, saved tracks and the listening interface."
     />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="Mohsen Golmohammadi" />
+    <meta property="og:site_name" content="Mohsen GMD" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Spinit | Music Player App Design | Mohsen GMD"
+    />
+    <meta
+      property="og:description"
+      content="Explore Spinit’s record-inspired mobile player, including music search, artist pages, saved tracks and the listening interface."
+    />
+    <meta property="og:url" content="https://mohsen-gmd.github.io/spinit/" />
+    <meta
+      property="og:image"
+      content="https://mohsen-gmd.github.io/spinit/hero.webp"
+    />
+    <meta
+      property="og:image:alt"
+      content="Spinit music player on a phone with orange lines echoing a vinyl record"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "url": "https://mohsen-gmd.github.io/spinit/",
+        "name": "Spinit | Music Player App Design | Mohsen GMD",
+        "description": "Explore Spinit’s record-inspired mobile player, including music search, artist pages, saved tracks and the listening interface.",
+        "image": "https://mohsen-gmd.github.io/spinit/hero.webp",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://mohsen-gmd.github.io/#website",
+          "url": "https://mohsen-gmd.github.io/",
+          "name": "Mohsen GMD"
+        },
+        "mainEntity": {
+          "@type": "CreativeWork",
+          "name": "Spinit",
+          "image": "https://mohsen-gmd.github.io/spinit/hero.webp",
+          "creator": {
+            "@type": "Person",
+            "@id": "https://mohsen-gmd.github.io/about/#person",
+            "name": "Mohsen Golmohammadi",
+            "alternateName": "Mohsen GMD",
+            "jobTitle": "Product and UI/UX designer",
+            "url": "https://mohsen-gmd.github.io/about/"
+          },
+          "url": "https://mohsen-gmd.github.io/spinit/"
+        }
+      }
+    </script>
     <meta name="theme-color" content="#1a1a1a" />
     <link rel="canonical" href="https://mohsen-gmd.github.io/spinit/" />
     <link rel="icon" href="/assets/gmd.svg" />
@@ -26,8 +79,12 @@
     <header class="site-header">
       <nav aria-label="Main">
         <a class="home-link" href="/"
-          ><img src="/assets/gmd.svg" alt="" width="66" height="37" />Home</a
-        >
+          ><img
+            src="/assets/gmd.svg"
+            alt="Mohsen GMD home"
+            width="88"
+            height="49"
+        /></a>
         <a href="/contact/">Contact me</a>
         <a href="/about/">About me</a>
         <a class="projects-link" href="/#projects">Projects</a>
@@ -38,7 +95,7 @@
       <header class="project-hero spinit">
         <img
           src="hero.webp"
-          alt="Spinit — music player app"
+          alt="Spinit music player on a phone with orange lines echoing a vinyl record"
           width="1920"
           height="780"
           fetchpriority="high"
@@ -84,40 +141,36 @@
           musics approachable by scroll in both Vertical and Horizontal way.
         </p>
         <div class="group concepts" style="--tracks: 516fr 457fr 515fr">
-          <a
-            class="art"
-            href="concept-1.webp"
-            aria-label="Enlarge Dragging Horizontally &amp; Vertically"
-            ><img
+          <div class="art">
+            <img
               src="concept-1.webp"
-              alt="Dragging Horizontally &amp; Vertically"
+              alt="Spinit — Dragging Horizontally &amp; Vertically"
               width="516"
               height="639"
               loading="lazy"
-              decoding="async" /></a
-          ><a
-            class="art"
-            href="concept-2.webp"
-            aria-label="Enlarge Disc jokey panel for playing musics"
-            ><img
+              decoding="async"
+            />
+          </div>
+          <div class="art">
+            <img
               src="concept-2.webp"
-              alt="Disc jokey panel for playing musics"
+              alt="Spinit — Turntable controls for music playback"
               width="457"
               height="639"
               loading="lazy"
-              decoding="async" /></a
-          ><a
-            class="art"
-            href="concept-3.webp"
-            aria-label="Enlarge Mass of musics in Search page"
-            ><img
+              decoding="async"
+            />
+          </div>
+          <div class="art">
+            <img
               src="concept-3.webp"
-              alt="Mass of musics in Search page"
+              alt="Spinit — Browsing tracks in music search"
               width="515"
               height="639"
               loading="lazy"
               decoding="async"
-          /></a>
+            />
+          </div>
         </div>
       </section>
       <section>
@@ -127,18 +180,16 @@
           old, new and usual songs. By the buttom navigation you can go every
           where you may find your need.
         </p>
-        <a
-          class="art"
-          href="flow.webp"
-          aria-label="Enlarge User flow — Finding the music easily Playing the music with the special Spinit Player Saving the music easily in library"
-          ><img
+        <div class="art">
+          <img
             src="flow.webp"
-            alt="User flow — Finding the music easily Playing the music with the special Spinit Player Saving the music easily in library"
+            alt="Spinit user flow — Finding a track, playing it and saving it to the library"
             width="1488"
             height="466"
             loading="lazy"
             decoding="async"
-        /></a>
+          />
+        </div>
       </section>
       <section>
         <h2>persona</h2>
@@ -190,41 +241,47 @@
       <section>
         <h2>pattern library</h2>
         <div class="group library" style="--tracks: 645fr 843fr">
-          <a class="art" href="palette.webp" aria-label="Enlarge Color palette"
-            ><img
+          <div class="art">
+            <img
               src="palette.webp"
-              alt="Color palette"
+              alt="Spinit — Color palette"
               width="645"
               height="290"
               loading="lazy"
-              decoding="async" /></a
-          ><a class="art" href="marks.webp" aria-label="Enlarge Logo variations"
-            ><img
+              decoding="async"
+            />
+          </div>
+          <div class="art">
+            <img
               src="marks.webp"
-              alt="Logo variations"
+              alt="Spinit — Logo variations"
               width="843"
               height="290"
               loading="lazy"
               decoding="async"
-          /></a>
+            />
+          </div>
         </div>
-        <a class="art" href="styles.webp" aria-label="Enlarge Interface styles"
-          ><img
+        <div class="art">
+          <img
             src="styles.webp"
-            alt="Interface styles"
+            alt="Spinit — Interface styles"
             width="1488"
             height="310"
             loading="lazy"
-            decoding="async" /></a
-        ><a class="art" href="fonts.webp" aria-label="Enlarge Type specimens"
-          ><img
+            decoding="async"
+          />
+        </div>
+        <div class="art">
+          <img
             src="fonts.webp"
-            alt="Type specimens"
+            alt="Spinit — Type specimens"
             width="1488"
             height="548"
             loading="lazy"
             decoding="async"
-        /></a>
+          />
+        </div>
       </section>
       <section class="center">
         <h2>high fidelity ui</h2>
@@ -239,21 +296,24 @@
         >
           <div class="group phones" style="--tracks: 450fr 440fr 450fr">
             <div>
-              <a class="art" href="work-0-0.webp" aria-label="Enlarge Search"
+              <a
+                class="art screenshot"
+                href="work-0-0.webp"
+                aria-label="Enlarge Spinit interface — Search"
                 ><img
                   src="work-0-0.webp"
-                  alt="Search"
+                  alt="Spinit interface — Search"
                   width="450"
                   height="989"
                   loading="lazy"
                   decoding="async" /></a
               ><a
-                class="art"
+                class="art screenshot"
                 href="work-0-1.webp"
-                aria-label="Enlarge Artist Page"
+                aria-label="Enlarge Spinit interface — Artist Page"
                 ><img
                   src="work-0-1.webp"
-                  alt="Artist Page"
+                  alt="Spinit interface — Artist Page"
                   width="450"
                   height="1700"
                   loading="lazy"
@@ -261,21 +321,24 @@
               /></a>
             </div>
             <div>
-              <a class="art" href="work-1-0.webp" aria-label="Enlarge Home"
+              <a
+                class="art screenshot"
+                href="work-1-0.webp"
+                aria-label="Enlarge Spinit interface — Home"
                 ><img
                   src="work-1-0.webp"
-                  alt="Home"
+                  alt="Spinit interface — Home"
                   width="440"
                   height="1210"
                   loading="lazy"
                   decoding="async" /></a
               ><a
-                class="art"
+                class="art screenshot"
                 href="work-1-1.webp"
-                aria-label="Enlarge Liked Tracks"
+                aria-label="Enlarge Spinit interface — Liked Tracks"
                 ><img
                   src="work-1-1.webp"
-                  alt="Liked Tracks"
+                  alt="Spinit interface — Liked Tracks"
                   width="440"
                   height="1479"
                   loading="lazy"
@@ -283,29 +346,35 @@
               /></a>
             </div>
             <div>
-              <a class="art" href="work-2-0.webp" aria-label="Enlarge Library"
+              <a
+                class="art screenshot"
+                href="work-2-0.webp"
+                aria-label="Enlarge Spinit interface — Library"
                 ><img
                   src="work-2-0.webp"
-                  alt="Library"
+                  alt="Spinit interface — Library"
                   width="450"
                   height="858"
                   loading="lazy"
                   decoding="async" /></a
-              ><a class="art" href="work-2-1.webp" aria-label="Enlarge Player"
+              ><a
+                class="art screenshot"
+                href="work-2-1.webp"
+                aria-label="Enlarge Spinit interface — Player"
                 ><img
                   src="work-2-1.webp"
-                  alt="Player"
+                  alt="Spinit interface — Player"
                   width="450"
                   height="873"
                   loading="lazy"
                   decoding="async" /></a
               ><a
-                class="art"
+                class="art screenshot"
                 href="work-2-2.webp"
-                aria-label="Enlarge New Songs"
+                aria-label="Enlarge Spinit interface — New Songs"
                 ><img
                   src="work-2-2.webp"
-                  alt="New Songs"
+                  alt="Spinit interface — New Songs"
                   width="450"
                   height="958"
                   loading="lazy"

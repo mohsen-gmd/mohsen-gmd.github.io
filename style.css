@@ -74,14 +74,25 @@ button.projects-link {
   margin-right: auto;
 }
 .home-link img {
-  width: 3.4em;
+  width: clamp(70px, 5.4vw, 88px);
   rotate: -10deg;
 }
-.site-header nav > a:hover,
-.site-header nav > a[aria-current],
-button.projects-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.45em;
+.site-header nav > a[aria-current] {
+  font-weight: 650;
+}
+.nav-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .nav-label {
+    transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .site-header :is(a, button):hover > .nav-label {
+    transform: translate(var(--pull-x, 0px), var(--pull-y, 0px)) scale(1.055);
+  }
 }
 button.projects-link {
   appearance: none;
@@ -92,7 +103,7 @@ button.projects-link {
   font: inherit;
   cursor: pointer;
 }
-button.projects-link::after {
+button.projects-link .nav-label::after {
   content: "";
   width: 0.45em;
   height: 0.45em;
@@ -101,7 +112,7 @@ button.projects-link::after {
   rotate: 45deg;
   margin: -0.25em 0.12em 0 0;
 }
-button.projects-link:has(+ :popover-open)::after {
+button.projects-link:has(+ :popover-open) .nav-label::after {
   rotate: 225deg;
   margin-top: 0.25em;
 }
@@ -271,7 +282,7 @@ button.projects-link:has(+ :popover-open)::after {
     margin-right: 0;
   }
   .home-link img {
-    display: none;
+    width: clamp(48px, 15vw, 66px);
   }
   #project-list {
     padding: 6px;
@@ -978,9 +989,11 @@ dt::after {
   width: fit-content;
   max-width: 100%;
   margin-inline: auto;
+}
+a.screenshot {
   cursor: zoom-in;
 }
-.art:focus-visible {
+a.screenshot:focus-visible {
   position: relative;
   z-index: 1;
 }

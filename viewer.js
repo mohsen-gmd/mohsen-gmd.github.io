@@ -1,7 +1,8 @@
-// Each artwork also links directly to its file for visitors without JavaScript.
+// Each UI screenshot also links directly to its file for visitors without JavaScript.
 const viewer = document.createElement("dialog");
-viewer.setAttribute("aria-label", "Artwork preview");
+viewer.setAttribute("aria-label", "Screenshot preview");
 const preview = document.createElement("img");
+preview.alt = "Project interface preview";
 const closeButton = document.createElement("button");
 closeButton.type = "button";
 closeButton.setAttribute("aria-label", "Close preview");
@@ -10,7 +11,7 @@ viewer.append(preview, closeButton);
 document.body.append(viewer);
 
 document.addEventListener("click", (event) => {
-  const link = event.target.closest("a.art");
+  const link = event.target.closest("a.screenshot");
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
     return;
   event.preventDefault();
