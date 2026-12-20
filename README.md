@@ -6,6 +6,8 @@ The homepage links to 16 project directories. Each directory contains an indepen
 
 Run `python3 -m http.server 8080` in this directory and open [the local site](http://localhost:8080/) to preview changes. Publishing to `main` automatically updates GitHub Pages.
 
-Edit `index.html` to rearrange the logo grid. The Projects popover uses the thumbnails, names and summaries in `navigation.js`. Keep its order and the previous and next links on the project pages in sync with the grid. Shared layouts are in `style.css`, scroll animations are in `reveal.js`, and the full-size artwork viewer is in `viewer.js`.
+Edit `index.html` to rearrange the logo grid. The Projects popover uses the thumbnails, names, summaries and accent colors in `navigation.js`. Keep its order and the previous and next links on the project pages in sync with the grid. Shared layouts are in `style.css`, scroll animations are in `reveal.js`, and the full-size artwork viewer is in `viewer.js`.
 
 The public résumé appears on the homepage and in `about/index.html`. Update both copies together. The contact links also appear in `contact/index.html`.
+
+The [Codex](https://lobehub.com/icons/codex) and [Claude Code](https://lobehub.com/icons/claudecode) icons are from LobeHub under the [MIT license](assets/profile/LobeHub-LICENSE.txt).

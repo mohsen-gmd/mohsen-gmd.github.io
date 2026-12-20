@@ -2,96 +2,118 @@ const projects = [
   {
     name: "Avacoach",
     url: "/avacoach/",
+    accent: "#5075ff",
     logo: "/avacoach/logo.webp",
     brief: "English practice with an AI conversation partner",
   },
   {
     name: "DoExam",
     url: "/doexam/",
+    accent: "#1cccba",
     logo: "/doexam/logo.svg",
     brief: "Online exams, from question writing to results",
   },
   {
     name: "SCiNiTO",
     url: "/scinito/",
+    accent: "#539cff",
+    monochrome: true,
     logo: "/scinito/logo.svg",
     brief: "Academic search and shared research projects",
   },
   {
     name: "Mira",
     url: "/mira/",
+    accent: "#ff821e",
     logo: "/mira/logo.webp",
     brief: "AI trip planning and saved destinations",
   },
   {
     name: "GoGreen",
     url: "/gogreen/",
+    accent: "#47b75a",
     logo: "/gogreen/logo.png",
     brief: "Recycling pickup and rewards in Oman",
   },
   {
     name: "Noron",
     url: "/noron/",
+    accent: "#b16aff",
+    monochrome: true,
     logo: "/noron/logo.png",
     brief: "A bilingual school management app",
   },
   {
     name: "DAM",
     url: "/dam/",
+    accent: "#00c9c6",
     logo: "/dam/logo.svg",
     brief: "Mobile access to home healthcare services",
   },
   {
     name: "Dey Bank",
     url: "/dey-bank/",
+    accent: "#00cef0",
+    monochrome: true,
     logo: "/dey-bank/logo.svg",
     brief: "Everyday banking on mobile",
   },
   {
     name: "Vocheh",
     url: "/vocheh/",
+    accent: "#32ecda",
+    monochrome: true,
     logo: "/vocheh/logo.webp",
     brief: "An online store for Iranian fashion",
   },
   {
     name: "Roomi Rentals",
     url: "/roomi-rentals/",
+    accent: "#ff314f",
     logo: "/roomi-rentals/logo.png",
     brief: "Rooms and flatmates in Muscat",
   },
   {
     name: "Spinit",
     url: "/spinit/",
+    accent: "#ff632a",
     logo: "/spinit/logo.svg",
     brief: "Music streaming with a virtual record player",
   },
   {
     name: "XO Media",
     url: "/xo-media/",
+    accent: "#ff604a",
     logo: "/xo-media/logo.webp",
     brief: "A digital marketing agency website",
   },
   {
     name: "Eloras",
     url: "/eloras/",
+    accent: "#f74468",
+    monochrome: true,
     logo: "/eloras/logo.webp",
     brief: "A creative showcase for a marketing agency",
   },
   {
     name: "Siahkolah",
     url: "/siahkolah/",
+    accent: "#ffce00",
+    monochrome: true,
     logo: "/siahkolah/logo.webp",
     brief: "Practical business courses for professionals",
   },
   {
     name: "Noex Media",
     url: "/noex-media/",
+    accent: "#ff3842",
     logo: "/noex-media/logo.webp",
     brief: "Digital marketing services for businesses",
   },
   {
     name: "Noex Consulting",
     url: "/noex-consulting/",
+    accent: "#53a8ff",
     logo: "/noex-consulting/logo.webp",
     brief: "A consulting firm’s services in Irvine",
   },
@@ -110,11 +132,14 @@ if (projectsLink && "showPopover" in HTMLElement.prototype) {
   button.textContent = projectsLink.textContent;
   button.popoverTargetElement = panel;
 
-  for (const { name, url, logo, brief } of projects) {
+  for (const { name, url, logo, brief, accent, monochrome } of projects) {
     const link = document.createElement("a");
     link.href = url;
+    link.style.setProperty("--accent", accent);
     if (location.pathname === url) link.setAttribute("aria-current", "page");
 
+    const thumbnail = document.createElement("span");
+    thumbnail.className = monochrome ? "thumbnail monochrome" : "thumbnail";
     const image = document.createElement("img");
     image.src = logo;
     image.alt = "";
@@ -124,7 +149,8 @@ if (projectsLink && "showPopover" in HTMLElement.prototype) {
     const title = document.createElement("strong");
     title.textContent = name;
     text.append(title, brief);
-    link.append(image, text);
+    thumbnail.append(image);
+    link.append(thumbnail, text);
     panel.append(link);
   }
 
