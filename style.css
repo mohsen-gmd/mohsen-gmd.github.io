@@ -745,19 +745,44 @@ body:has(.profile) {
   font-size: clamp(15px, 1.08vw, 20px);
   font-weight: 600;
 }
+.project:is(:hover, :focus-visible) {
+  color: var(--accent, white);
+}
 .project:is(:hover, :focus-visible) .logo {
-  border-color: white;
+  border-color: currentColor;
+}
+/* Tint light logo pixels without filling the dark area around them. */
+.logo.monochrome {
+  position: relative;
+}
+.logo.monochrome::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  mix-blend-mode: darken;
+  opacity: 0;
+}
+.project:is(:hover, :focus-visible) .logo.monochrome::after {
+  opacity: 1;
 }
 .project:is(:hover, :focus-visible) img {
   filter: none;
   transform: scale(1.05);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .logo,
+  .project {
+    transition: color 0.18s;
+  }
+  .logo {
+    transition: border-color 0.18s;
+  }
+  .logo.monochrome::after {
+    transition: opacity 0.18s;
+  }
   .logo img {
     transition:
-      border-color 0.25s,
-      filter 0.25s,
+      filter 0.18s,
       transform 0.25s;
   }
 }
@@ -1128,10 +1153,12 @@ dialog button {
 .project:is([href="/gogreen/"], [href="/roomi-rentals/"]) .logo img {
   filter: grayscale(1) brightness(3.3);
 }
-.project:is([href="/gogreen/"], [href="/roomi-rentals/"]):is(
-    :hover,
-    :focus-visible
-  )
+.project:is(
+    [href="/gogreen/"],
+    [href="/roomi-rentals/"],
+    [href="/noex-media/"],
+    [href="/noex-consulting/"]
+  ):is(:hover, :focus-visible)
   img {
   filter: brightness(1.8);
 }

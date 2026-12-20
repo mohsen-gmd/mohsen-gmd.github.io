@@ -119,6 +119,16 @@ const projects = [
   },
 ];
 
+// Use the same palette for the static grid and the Projects popover.
+for (const card of document.querySelectorAll("#projects .project")) {
+  const project = projects.find(({ url }) => url === card.pathname);
+  if (!project) continue;
+  card.style.setProperty("--accent", project.accent);
+  card
+    .querySelector(".logo")
+    .classList.toggle("monochrome", !!project.monochrome);
+}
+
 // The ordinary link goes to the homepage grid without JavaScript or popover support.
 const projectsLink = document.querySelector(".projects-link");
 if (projectsLink && "showPopover" in HTMLElement.prototype) {
