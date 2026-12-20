@@ -696,6 +696,11 @@ body:has(.profile) {
 .timeline li + li {
   margin-top: 32px;
 }
+.timeline time {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+}
 .timeline h3 {
   margin-bottom: 12px;
 }
@@ -1291,22 +1296,6 @@ dialog button {
     sans-serif;
   text-transform: uppercase;
   color: #ccc;
-}
-.timeline li {
-  container-type: inline-size;
-}
-.timeline time {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: -1;
-  font:
-    400 42cqw/1.22 Anton,
-    Impact,
-    sans-serif;
-  color: transparent;
-  -webkit-text-stroke: 1px #949494;
-  mask-image: linear-gradient(#000 15%, transparent 95%);
-  user-select: text;
 }
 .case-content {
   position: relative;
